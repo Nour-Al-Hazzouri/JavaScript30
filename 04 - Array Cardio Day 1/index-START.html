@@ -38,28 +38,83 @@
     
     // Array.prototype.filter()
     // 1. Filter the list of inventors for those who were born in the 1500's
+    const filteredArray= inventors.filter((year, index) => inventors[index].year >= 1500 && inventors[index].year < 1600);
 
     // Array.prototype.map()
     // 2. Give us an array of the inventors first and last names
+    const mappedArray= inventors.map((inventor, index) => inventors[index].first + " " + inventors[index].last)
 
     // Array.prototype.sort()
     // 3. Sort the inventors by birthdate, oldest to youngest
+    const sortedArray= inventors.sort((a, b) => a.year - b.year)
 
     // Array.prototype.reduce()
     // 4. How many years did all the inventors live all together?
+    const reducedArray= inventors.reduce((totalAge, currentAge) => {
+      return totalAge + (currentAge.passed - currentAge.year)
+    }, 0);
 
     // 5. Sort the inventors by years lived
+    const reducedSort= inventors.map((lived) => {
+      let yearsLived= (lived.passed - lived.year);
+      return yearsLived;
+    });
 
     // 6. create a list of Boulevards in Paris that contain 'de' anywhere in the name
     // https://en.wikipedia.org/wiki/Category:Boulevards_in_Paris
+      const boulevardsInParis = [
+    "Boulevard Auguste-Blanqui",
+    "Boulevard Barbès",
+    "Boulevard Beaumarchais",
+    "Boulevard de l'Amiral-Bruix",
+    "Boulevard Mortier",
+    "Boulevard Poniatowski",
+    "Boulevard Soult",
+    "Boulevard des Capucines",
+    "Boulevard de la Chapelle",
+    "Boulevard de Clichy",
+    "Boulevard du Crime",
+    "Boulevard du Général-d'Armée-Jean-Simon",
+    "Boulevard Haussmann",
+    "Boulevard de l'Hôpital",
+    "Boulevard des Italiens",
+    "Boulevard Lefebvre",
+    "Boulevard de la Madeleine",
+    "Boulevard de Magenta",
+    "Boulevard Malesherbes",
+    "Boulevard Marguerite-de-Rochechouart",
+    "Boulevard Montmartre",
+    "Boulevard du Montparnasse",
+    "Boulevard Raspail",
+    "Boulevard Richard-Lenoir",
+    "Boulevard Saint-Germain",
+    "Boulevard Saint-Michel",
+    "Boulevard de Sébastopol",
+    "Boulevard de Strasbourg",
+    "Boulevard du Temple",
+    "Boulevard Voltaire",
+    "Boulevard Hippolyte-Marquès"
+  ];
+    const containsDe= boulevardsInParis.filter(de => {
+      const includesDe= de.includes("de")
+      if (includesDe) {
+        return de;
+      }
+    });
 
 
     // 7. sort Exercise
     // Sort the people alphabetically by last name
+    const lastSort= inventors.sort((a, b) => a.last.localeCompare(b.last))
 
     // 8. Reduce Exercise
     // Sum up the instances of each of these
     const data = ['car', 'car', 'truck', 'truck', 'bike', 'walk', 'car', 'van', 'bike', 'walk', 'car', 'van', 'car', 'truck' ];
+    const sumInstance= data.reduce((totalInstances, currentInstance) => {
+      totalInstances[currentInstance]= (totalInstances[currentInstance] || 0) + 1
+      return totalInstances
+    }, {})
+    console.log(sumInstance)
 
   </script>
 </body>
